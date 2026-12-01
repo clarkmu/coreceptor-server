@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+playwright
+aiofiles
+python-multipart
+aiosmtplib
+email-validator
+python-dotenv
+biopython

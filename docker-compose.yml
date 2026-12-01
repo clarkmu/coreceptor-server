@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  app:
+    build:
+      context: .
+    container_name: coreceptor-server
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./app:/app
+      - ./data:/app/data
+    command: python -m uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+    environment:
+      - PYTHONUNBUFFERED=1
+      - DEV_ENV=1

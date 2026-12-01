@@ -1,0 +1,16 @@
+version: '3.9'
+
+services:
+  coreceptor-server:
+    container_name: coreceptor-server-production
+    image: ${REGISTRY_ROUTE}/coreceptor-server:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    shm_size: 1gb
+    platform: linux/amd64
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    restart: always
